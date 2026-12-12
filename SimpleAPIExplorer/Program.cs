@@ -6,7 +6,7 @@ string url;
 
 Console.WriteLine("Please enter an API URL");
 
-url = Console.ReadLine();
+url = Console.ReadLine() ?? string.Empty;
 
 using HttpResponseMessage response = await client.GetAsync(url);
 
