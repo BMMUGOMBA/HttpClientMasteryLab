@@ -4,6 +4,8 @@ HttpClient client = new HttpClient();
 
 string url = "https://jsonplaceholder.typicode.com/posts/1";
 
-HttpResponseMessage response = await client.GetAsync(url);
+using HttpResponseMessage response = await client.GetAsync(url);
 
-Console.WriteLine(response);
+string body = await response.Content.ReadAsStringAsync();
+
+Console.WriteLine(body);
