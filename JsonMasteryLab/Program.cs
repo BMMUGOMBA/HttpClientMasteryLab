@@ -10,5 +10,10 @@ Customer customer = new Customer
     IsActive = true
 };
 
-string json = JsonSerializer.Serialize(customer);
+var options = new JsonSerializerOptions
+{
+    WriteIndented = true
+};
+
+string json = JsonSerializer.Serialize(customer,options);
 Console.WriteLine(json);
