@@ -1,19 +1,22 @@
-﻿using System.Linq.Expressions;
-using System.Text.Json;
+﻿using System.Text.Json;
 using JsonMasteryLab.Models;
 
-Customer customer = new Customer
+string json = """
 {
-    Id = 1001,
-    Name = "John Smith",
-    Balance = 2500.50m,
-    IsActive = true
-};
+    "Id": 1001,
+    "Name": "John Smith",
+    "Balance": 2500.50,
+    "IsActive": true
+}
+""";
 
-var options = new JsonSerializerOptions
+Customer? customer =
+    JsonSerializer.Deserialize<Customer>(json);
+
+if (customer is not null)
 {
-    WriteIndented = true
-};
-
-string json = JsonSerializer.Serialize(customer,options);
-Console.WriteLine(json);
+    Console.WriteLine($"ID: {customer.Id}");
+    Console.WriteLine($"Name: {customer.Name}");
+    Console.WriteLine($"Balance: {customer.Balance}");
+    Console.WriteLine($"Active: {customer.IsActive}");
+}
