@@ -2,4 +2,8 @@
 
 HttpClient client = new HttpClient();
 
-Console.WriteLine("HttpClient created successfully");
+string url = "https://jsonplaceholder.typicode.com/posts/1";
+
+HttpResponseMessage response = await client.GetAsync(url);
+
+Console.WriteLine(response);
