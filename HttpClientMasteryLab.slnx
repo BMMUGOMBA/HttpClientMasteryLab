@@ -2,5 +2,6 @@
   <Project Path="AsyncMasteryLab/AsyncMasteryLab.csproj" />
   <Project Path="HttpClientMasteryLab/HttpClientMasteryLab.csproj" />
   <Project Path="InteractiveAPIController/InteractiveAPIController.csproj" />
+  <Project Path="JsonMasteryLab/JsonMasteryLab.csproj" />
   <Project Path="SimpleAPIExplorer/SimpleAPIExplorer.csproj" />
 </Solution>
