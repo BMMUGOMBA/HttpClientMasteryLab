@@ -2,9 +2,33 @@
 
 HttpClient client = new HttpClient();
 
-string url = "https://jsonplaceholder.typicode.com/posts/1";
+client.BaseAddress = new Uri("https://jsonplaceholder.typicode.com/");
 
-using HttpResponseMessage response = await client.GetAsync(url);
+
+using HttpResponseMessage response = await client.GetAsync("post/1");
+
+using HttpResponseMessage posts =
+    await client.GetAsync("posts/1");
+
+using HttpResponseMessage users =
+    await client.GetAsync("users/1");
+
+using HttpResponseMessage comments =
+    await client.GetAsync("comments/1");
+
+Console.WriteLine("POST:");
+Console.WriteLine(
+    await posts.Content.ReadAsStringAsync());
+
+Console.WriteLine("\nUSER:");
+Console.WriteLine(
+    await users.Content.ReadAsStringAsync());
+
+Console.WriteLine("\nCOMMENT:");
+Console.WriteLine(
+    await comments.Content.ReadAsStringAsync());
+
+
 
 string body = await response.Content.ReadAsStringAsync();
 
